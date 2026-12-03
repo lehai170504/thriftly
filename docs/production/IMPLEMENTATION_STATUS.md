@@ -661,3 +661,21 @@ Rollback/forward-fix:
 Open risks/manual checks:
 - Push the changes and confirm the GitHub-hosted runner completes the repository scan, backend Testcontainers suite, and container scan.
 - Local Docker was unavailable, so Docker-backed tests and container image scans remain unverified here.
+
+## Frontend Editorial Redesign & CI Alignment — 2026-12-03
+
+Scope delivered:
+- Redesigned the marketing landing page (`frontend/src/app/(marketing)/page.tsx` and `frontend/src/components/home/*`), marketing pages (`/about`, `/how-it-works`, `/escrow`, `/help`, `/policies`, `/report`), and navigation (`Header.tsx`, `Footer.tsx`, `MobileBottomNav.tsx`) around an editorial luxury-marketplace design system (Warm Ivory `#F5F2EC`, Pure White `#FFFFFF`, Deep Charcoal `#191919`, Muted Gray `#77736D`, Deep Forest Green `#244C3A`, Warm Gray `#E5E0D7`).
+- Aligned `(app)` design tokens in `frontend/src/app/globals.css`, `AppHeader.tsx`, `PageHeader`, `StatePanel`, `ProductSidebar.tsx`, `ProductSortAndPrice.tsx`, and `MarketplaceProductCard.tsx` with the editorial palette and added `MobileBottomNav` to `(app)/layout.tsx`.
+- Wrapped the application in `<MotionConfig reducedMotion="user">` inside `frontend/src/components/providers.tsx` to eliminate SSR/client hydration mismatches while respecting `prefers-reduced-motion`.
+- Removed the stray empty root `package-lock.json` that caused Next.js Turbopack workspace-root warnings, and upgraded Node.js from `20` to `22` LTS in `.github/workflows/ci.yml` (`frontend-gate`) and `frontend/Dockerfile` to align with Vite 8 / Vitest 5 and Next.js 16.4.6.
+
+Commands actually run and results:
+- `frontend`: `npm run lint` — passed (0 errors, 0 warnings).
+- `frontend`: `npm run typecheck` — passed (`tsc --noEmit`).
+- `frontend`: `npm run test:run` — passed (3 test files, 12 tests).
+- `frontend`: `npm run build` — passed (40 static/dynamic routes built).
+
+Open risks/manual checks:
+- Run the pushed GitHub Actions workflow (`.github/workflows/ci.yml`) on GitHub-hosted runners to confirm `repository-security-gate`, `backend-gate`, `frontend-gate`, and `container-scan-gate` pass end-to-end.
+- Perform a full-stack local or staging smoke test with PostgreSQL, Redis, Spring Boot backend, and PayOS sandbox credentials.
