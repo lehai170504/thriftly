@@ -52,6 +52,10 @@
     "zod": "^4.4.3",
     "zustand": "^5.0.14"
   },
+  "overrides": {
+    "cross-spawn": "^7.1.0",
+    "websocket-driver": "^0.8.1"
+  },
   "devDependencies": {
     "@storybook/addon-a11y": "^10.6.2",
     "@storybook/addon-docs": "^10.6.2",
